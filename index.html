@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BreatheBox — Guided Breathing &amp; 5-4-3-2-1 Grounding</title>
+  <meta name="description" content="Calm, browser-only visual pacing for Box Breathing, 4-7-8 Breathing, and 5-4-3-2-1 sensory grounding." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BreatheBox" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f4f6fa; color: #0f172a; }
+    #breath-orb { transition: transform 1s ease-in-out, background-color 0.6s ease; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#0f172a] text-white border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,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" alt="BreatheBox Logo" class="w-11 h-11 rounded-xl object-cover bg-white p-0.5 shrink-0" />
+        <div>
+          <div class="flex items-center gap-2"><h1 class="font-extrabold text-lg sm:text-xl">BreatheBox</h1><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30">Wellness</span></div>
+          <p class="text-xs text-slate-300">Guided Breathing Pacer &amp; 5-4-3-2-1 Sensory Grounding</p>
+        </div>
+      </div>
+      <span class="text-xs text-slate-300 font-semibold" id="session-count">0 resets today</span>
+    </div>
+  </header>
+
+  <div class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-start gap-2.5">
+      <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+      <p class="text-xs text-amber-950"><strong>Relaxation Tool Only — Not Medical Advice:</strong> BreatheBox offers gentle breathing and grounding exercises. Stop if you feel dizzy. In a crisis, call or text <strong>988</strong>.</p>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Breathing Pacer -->
+    <section class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 text-center space-y-5">
+      <div class="flex justify-center gap-2">
+        <button type="button" onclick="setMode('box')" id="btn-box" class="px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer bg-slate-900 text-white">Box (4-4-4-4)</button>
+        <button type="button" onclick="setMode('478')" id="btn-478" class="px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer bg-slate-100 text-slate-700">4-7-8 Calm</button>
+      </div>
+
+      <div class="h-56 flex items-center justify-center">
+        <div id="breath-orb" class="w-32 h-32 rounded-full bg-teal-500/20 border-4 border-teal-600 flex flex-col items-center justify-center">
+          <div id="phase-label" class="font-extrabold text-base text-slate-900">Ready</div>
+          <div id="phase-sec" class="text-xs font-bold text-teal-700 mt-0.5">Tap Start</div>
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-2">
+        <button type="button" id="toggle-btn" onclick="toggleBreathing()" class="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm cursor-pointer">Start</button>
+        <button type="button" onclick="stopBreathing()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">Reset</button>
+      </div>
+    </section>
+
+    <!-- 5-4-3-2-1 Grounding -->
+    <section class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-base text-slate-900">5-4-3-2-1 Sensory Grounding</h2>
+          <p class="text-xs text-slate-500">Tap each step as you notice things around you.</p>
+        </div>
+        <button type="button" onclick="resetGrounding()" class="text-xs font-semibold text-teal-700 hover:underline cursor-pointer">Clear</button>
+      </div>
+      <div id="grounding-list" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-200/80 border-t border-slate-300/80 py-4 px-4 sm:px-6 text-xs text-slate-600">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+      <p><strong class="text-slate-800">Disclaimer:</strong> Relaxation guide only; not medical or crisis care (988).</p>
+      <span class="text-[11px] text-slate-500 font-medium">BreatheBox</span>
+    </div>
+  </footer>
+
+  <script>
+    const MODES = {
+      box: [
+        { label: 'Breathe In', sec: 4, scale: 1.35 },
+        { label: 'Hold', sec: 4, scale: 1.35 },
+        { label: 'Breathe Out', sec: 4, scale: 0.9 },
+        { label: 'Hold', sec: 4, scale: 0.9 }
+      ],
+      '478': [
+        { label: 'Breathe In', sec: 4, scale: 1.35 },
+        { label: 'Hold', sec: 7, scale: 1.35 },
+        { label: 'Breathe Out', sec: 8, scale: 0.9 }
+      ]
+    };
+    const GROUND_STEPS = [
+      '5 things you can SEE right now',
+      '4 things you can FEEL / TOUCH',
+      '3 things you can HEAR',
+      '2 things you can SMELL',
+      '1 thing you can TASTE (or 1 kind thought)'
+    ];
+    let mode = 'box', timer = null, running = false, stepIdx = 0, secLeft = 0, cycles = 0;
+    let groundDone = [false, false, false, false, false];
+    try { cycles = Number(localStorage.getItem('breathebox_cycles') || 0); } catch (e) {}
+
+    function setMode(m) {
+      stopBreathing();
+      mode = m;
+      document.getElementById('btn-box').className = `px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${m === 'box' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
+      document.getElementById('btn-478').className = `px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer ${m === '478' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
+    }
+
+    function toggleBreathing() {
+      if (running) { stopBreathing(); return; }
+      running = true;
+      stepIdx = 0;
+      secLeft = MODES[mode][0].sec;
+      document.getElementById('toggle-btn').textContent = 'Pause';
+      updateOrb();
+      clearInterval(timer);
+      timer = setInterval(() => {
+        secLeft--;
+        if (secLeft <= 0) {
+          stepIdx = (stepIdx + 1) % MODES[mode].length;
+          if (stepIdx === 0) {
+            cycles++;
+            try { localStorage.setItem('breathebox_cycles', String(cycles)); } catch (e) {}
+            document.getElementById('session-count').textContent = `${cycles} cycles completed`;
+          }
+          secLeft = MODES[mode][stepIdx].sec;
+        }
+        updateOrb();
+      }, 1000);
+    }
+
+    function stopBreathing() {
+      running = false;
+      clearInterval(timer);
+      document.getElementById('toggle-btn').textContent = 'Start';
+      document.getElementById('phase-label').textContent = 'Ready';
+      document.getElementById('phase-sec').textContent = 'Tap Start';
+      document.getElementById('breath-orb').style.transform = 'scale(1)';
+    }
+
+    function updateOrb() {
+      const p = MODES[mode][stepIdx];
+      document.getElementById('phase-label').textContent = p.label;
+      document.getElementById('phase-sec').textContent = `${secLeft}s`;
+      document.getElementById('breath-orb').style.transform = `scale(${p.scale})`;
+    }
+
+    function toggleGround(i) { groundDone[i] = !groundDone[i]; renderGrounding(); }
+    function resetGrounding() { groundDone = [false,false,false,false,false]; renderGrounding(); }
+    function renderGrounding() {
+      document.getElementById('grounding-list').innerHTML = GROUND_STEPS.map((txt, i) => `
+        <button type="button" onclick="toggleGround(${i})" class="w-full text-left p-3 rounded-xl border transition cursor-pointer flex items-center justify-between ${groundDone[i] ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-800 hover:border-teal-400'}">
+          <span class="text-xs sm:text-sm font-semibold ${groundDone[i] ? 'line-through' : ''}">${txt}</span>
+          <span class="text-xs font-bold">${groundDone[i] ? '✓' : 'Tap'}</span>
+        </button>
+      `).join('');
+    }
+    document.getElementById('session-count').textContent = `${cycles} cycles completed`;
+    renderGrounding();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
